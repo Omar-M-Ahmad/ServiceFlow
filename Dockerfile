@@ -26,8 +26,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /var/www/html
 COPY --from=php-deps /app/vendor ./vendor
-COPY --from=frontend /app/public/build ./public/build
 COPY . .
+# Copy compiled assets last so source files can never overwrite the production build.
+COPY --from=frontend /app/public/build ./public/build
+RUN test -s public/build/manifest.json
 COPY docker/apache-vhost.conf /etc/apache2/sites-available/000-default.conf
 COPY docker/entrypoint.sh /usr/local/bin/serviceflow-entrypoint
 RUN chmod +x /usr/local/bin/serviceflow-entrypoint \
