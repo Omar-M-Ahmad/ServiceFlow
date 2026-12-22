@@ -19,7 +19,7 @@ RUN composer install --no-dev --no-interaction --prefer-dist --no-progress --opt
 
 FROM php:8.3-apache-bookworm AS runtime
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libsqlite3-0 libzip4 \
+    libsqlite3-dev libzip-dev unzip \
     && docker-php-ext-install pdo_sqlite bcmath zip \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
