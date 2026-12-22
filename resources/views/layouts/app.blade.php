@@ -13,7 +13,17 @@
             }
         })();
     </script>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @php
+        $viteManifest = json_decode(file_get_contents(public_path('build/manifest.json')), true);
+        $appCss = $viteManifest['resources/css/app.css']['file'] ?? null;
+        $appJs = $viteManifest['resources/js/app.js']['file'] ?? null;
+    @endphp
+    @if ($appCss)
+        <link rel="stylesheet" href="{{ '/build/' . $appCss }}">
+    @endif
+    @if ($appJs)
+        <script type="module" src="{{ '/build/' . $appJs }}"></script>
+    @endif
 </head>
 @php
     $currentUser = auth()->user();
