@@ -1,58 +1,260 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ServiceFlow
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Manage every customer request. Deliver every service.**
 
-## About Laravel
+ServiceFlow is a production-minded **Service Request Management & Customer Portal** built with Laravel 13, Blade, Tailwind CSS v4, SQLite, and Pest. It gives service businesses a centralized workspace to receive, assign, track, and resolve customer requests while giving customers a dedicated self-service portal.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Overview
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+ServiceFlow is designed for small and medium-sized service businesses, including:
 
-## Learning Laravel
+- Software and web development agencies
+- IT support companies
+- Marketing and SEO agencies
+- Maintenance and security providers
+- UI/UX design studios
+- Consulting and professional service firms
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Problem Statement
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Many service teams coordinate customer work across scattered WhatsApp threads, email chains, phone calls, and spreadsheets. That creates:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- Lost or forgotten customer requests
+- Poor visibility into progress and approaching deadlines
+- Unclear ownership between team members
+- Fragmented communication with customers
+- No reliable overview of delivery performance
 
-## Agentic Development
+## How ServiceFlow Solves the Problem
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+ServiceFlow centralizes the entire lifecycle of every customer request in one structured platform:
+
+- Every request receives a unique reference number (e.g. `SF-2026-0001`), category, priority, status, assignee, and due date.
+- Customers submit requests, upload supporting files, reply in the conversation thread, and track progress in real time.
+- Staff work from a focused queue of assigned requests with clear deadline indicators and private internal notes.
+- Administrators oversee the full pipeline, manage customers, staff, service categories, organization settings, and real-time analytics.
+
+---
+
+## Main Features
+
+- **Public Marketing Landing Page**: Value proposition, workflow preview, feature highlights, role overview, and active service category catalog.
+- **Authentication & Account Management**: Registration (toggleable by admin), login with rate limiting, logout, password reset flow, and profile/password management.
+- **Role-Specific Dashboards**:
+  - *Admin*: Total, new, in-progress, completed, and overdue KPIs, 14-day request volume chart, status distribution, team workload, and recent activity.
+  - *Staff*: Assigned requests, open tasks, due-soon count, overdue count, approaching deadlines, and recently updated items.
+  - *Customer*: My requests, active requests, requests awaiting reply, completed count, and customer-visible update feed.
+- **Service Requests Workflow**:
+  - Create, view, edit, assign, update status, and delete (admin only)
+  - 6 statuses: `New`, `Under Review`, `In Progress`, `Waiting for Customer`, `Completed`, `Cancelled`
+  - 4 priorities: `Low`, `Normal`, `High`, `Urgent`
+  - Search, multi-filter (status, priority, category, assignee, overdue/open), sorting, and pagination
+  - Private file attachments stored on the `local` disk and served via authorized download routes
+- **Communication Thread**:
+  - Customer-visible replies with optional attachments
+  - Private internal staff notes visually separated and strictly restricted from customers
+- **Database Notifications Center**: In-app bell dropdown with unread badge and full notifications page for request creation, assignment, status changes, completion, and messages.
+- **Activity Log**: Automatic audit trail recording creation, edits, assignments, status changes, priority changes, messages, internal notes, attachments, completion, and cancellation.
+- **Customer & Team Management (Admin)**: Customer directory with search/status filtering and request history; staff management with workload counts; service category CRUD with delete protection.
+- **Real-Time Analytics (Admin)**: Time-range selector (`7d`, `14d`, `30d`, `90d`), requests over time chart, status breakdown, category breakdown, average completion time, and staff workload table calculated directly from database queries.
+- **Organization Settings (Admin)**: Business profile, reference number prefix, default turnaround days, and customer registration toggle.
+- **Light & Dark Theme**: Polished light theme primary experience with persistent dark mode toggle.
+
+---
+
+## User Roles
+
+| Role | Capabilities |
+| --- | --- |
+| **Admin** | Full access to all requests, assignment, customer and staff management, service categories, analytics, and organization settings. |
+| **Staff** | View and work only on assigned requests, update status, reply to customers, and add internal notes. |
+| **Customer** | Submit new requests, view and track only their own requests, upload attachments, reply to conversations, and view public activity history. |
+
+All permissions are enforced server-side with Laravel Policies, Form Requests, and route middleware (`role:admin`, `active`).
+
+---
+
+## Screenshots
+
+> Add application screenshots to `docs/screenshots/` and replace the placeholders below before publishing.
+
+- **Public Landing Page**: `<!-- ![Landing Page](docs/screenshots/landing.png) -->`
+- **Admin Operations Dashboard**: `<!-- ![Admin Dashboard](docs/screenshots/admin-dashboard.png) -->`
+- **Service Request Detail & Conversation Thread**: `<!-- ![Request Detail](docs/screenshots/request-detail.png) -->`
+- **Customer Portal**: `<!-- ![Customer Portal](docs/screenshots/customer-portal.png) -->`
+- **Analytics & Reports**: `<!-- ![Analytics](docs/screenshots/analytics.png) -->`
+
+---
+
+## Technology Stack
+
+- **Backend**: PHP 8.5 (`^8.3`), Laravel 13 (`^13.17`)
+- **Frontend**: Blade templates, Tailwind CSS v4 (`@tailwindcss/vite`), Vite 8, Instrument Sans, vanilla ES module JavaScript
+- **Database**: SQLite (configured out of the box for local development)
+- **Testing & Formatting**: Pest 5 (`^5.5`), Laravel Pint (`^1.27`)
+
+---
+
+## Architecture Overview
+
+ServiceFlow follows standard Laravel 13 conventions with focused, maintainable layers:
+
+- **Enums (`app/Enums/`)**: `UserRole`, `RequestStatus`, `RequestPriority` encapsulate labels, colors, badges, and query helpers.
+- **Services (`app/Services/`)**:
+  - `ServiceRequestService` handles transactional creation, unique reference generation, assignment, status transitions, `completed_at` lifecycle, private attachments, activity logging, and notifications.
+  - `AnalyticsService` computes real-time operational KPIs, time-series trends, status/category breakdowns, average completion time, and staff workload.
+- **Policies (`app/Policies/`)**: `ServiceRequestPolicy`, `ServiceCategoryPolicy`, and `UserPolicy` enforce backend authorization and strict data isolation.
+- **Form Requests (`app/Http/Requests/`)**: Server-side validation and authorization for authentication, requests, messaging, and admin management.
+- **Notifications (`app/Notifications/`)**: Database notifications (`RequestCreatedNotification`, `RequestAssignedNotification`, `RequestStatusChangedNotification`, `RequestMessageNotification`).
+
+---
+
+## Database Overview
+
+| Table | Purpose |
+| --- | --- |
+| `users` | Users extended with `role`, `phone`, `company`, `job_title`, and `is_active`. |
+| `organization_settings` | Workspace profile, request prefix, default turnaround days, and registration toggle. |
+| `service_categories` | Configurable service lines with slug, color, description, ordering, and availability. |
+| `service_requests` | Core requests with unique `reference_number`, relationships, status, priority, `due_date`, and `completed_at`. |
+| `request_messages` | Public customer replies and private internal staff notes (`is_internal`). |
+| `request_attachments` | File metadata pointing to private storage on the `local` disk. |
+| `request_activity_logs` | Chronological request audit log with JSON metadata. |
+| `notifications` | Standard Laravel database notifications table. |
+
+---
+
+## Installation & Setup
 
 ```bash
-composer require laravel/boost --dev
+git clone <repository-url> serviceflow
+cd serviceflow
 
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
+
+touch database/database.sqlite
+php artisan migrate --seed
+
+npm install
+npm run build
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Environment Configuration
+
+Default local development uses SQLite (`.env`):
+
+```env
+APP_NAME=ServiceFlow
+APP_URL=http://localhost:8000
+DB_CONNECTION=sqlite
+FILESYSTEM_DISK=local
+QUEUE_CONNECTION=database
+MAIL_MAILER=log
+```
+
+### Running the Development Server
+
+```bash
+composer run dev
+```
+
+Or run Laravel and Vite separately:
+
+```bash
+php artisan serve
+npm run dev
+```
+
+Visit `http://localhost:8000`.
+
+### Migrations & Seeding
+
+Reset and re-seed local demo data anytime:
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+> Demo seeding is automatically skipped when `APP_ENV=production`.
+
+---
+
+## Demo Accounts (Local Development Only)
+
+All seeded accounts share the local-only password: `password`
+
+| Role | Name | Email |
+| --- | --- | --- |
+| Admin | Elena Carter | `admin@serviceflow.test` |
+| Staff | Maya Lin | `maya@serviceflow.test` |
+| Staff | Liam O'Connor | `liam@serviceflow.test` |
+| Staff | Sofia Morales | `sofia@serviceflow.test` |
+| Customer | Alex Rivera | `alex@northstar.test` |
+| Customer | Nadia Hassan | `nadia@brightlabs.test` |
+| Customer | David Kim | `david@peakops.test` |
+| Customer | Hannah Brooks | `hannah@atelier.test` |
+| Customer | Omar Farouk | `omar@meridian.test` |
+
+Never use seeded credentials in production environments.
+
+---
+
+## Testing & Code Quality
+
+Run the Pest test suite:
+
+```bash
+php artisan test --compact
+```
+
+Run Laravel Pint code formatter:
+
+```bash
+vendor/bin/pint --dirty --format agent
+```
+
+Build production frontend assets:
+
+```bash
+npm run build
+```
+
+---
+
+## Security Considerations
+
+- All sensitive routes require authentication (`auth`) and active account status (`active`).
+- Admin endpoints are strictly protected by `role:admin` middleware and policies.
+- Customer data isolation and staff assignment scoping are enforced in both Eloquent scopes (`visibleTo`) and policies.
+- Internal notes and attachments linked to internal notes are never exposed to customers via views, downloads, or notifications.
+- Uploaded files are stored on the private `local` disk and streamed only after authorization checks.
+- Login attempts are rate-limited; passwords are automatically hashed.
+
+---
+
+## Future Roadmap
+
+- Outbound email notification delivery and per-user notification preferences
+- Multi-tenant organization support with team invitations
+- SLA response-time targets and escalation alerts
+- CSV/PDF export for analytics and request reports
+- Real-time updates via Laravel Reverb / broadcasting
+
+---
 
 ## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. Fork the repository and create a feature branch.
+2. Follow existing Laravel, Blade, and Tailwind v4 conventions.
+3. Add or update Pest tests for your changes.
+4. Run `vendor/bin/pint --dirty --format agent` and `php artisan test --compact` before opening a pull request.
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT) (matching `composer.json`).
