@@ -37,5 +37,5 @@ RUN chmod +x /usr/local/bin/serviceflow-entrypoint \
     && chmod -R ug+rwX storage bootstrap/cache database
 
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
-EXPOSE 10000
+EXPOSE 80 10000
 ENTRYPOINT ["serviceflow-entrypoint"]
