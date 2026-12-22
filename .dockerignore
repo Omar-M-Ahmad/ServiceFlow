@@ -12,3 +12,6 @@ storage/framework/cache/*
 storage/framework/sessions/*
 storage/framework/views/*
 tests
+# Never ship local Vite dev-server markers or stale local build output.
+public/hot
+public/build
