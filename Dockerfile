@@ -7,7 +7,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM php:8.3-cli-bookworm AS php-deps
+FROM php:8.5-cli-bookworm AS php-deps
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libsqlite3-dev libzip-dev unzip git \
     && docker-php-ext-install pdo_sqlite bcmath zip \
@@ -17,7 +17,7 @@ WORKDIR /app
 COPY . .
 RUN composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader --no-scripts
 
-FROM php:8.3-apache-bookworm AS runtime
+FROM php:8.5-apache-bookworm AS runtime
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libsqlite3-dev libzip-dev unzip \
     && docker-php-ext-install pdo_sqlite bcmath zip \
