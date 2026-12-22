@@ -24,7 +24,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        if (app()->isProduction()) {
+        if (app()->isProduction() && ! (bool) env('DEMO_SEED', false)) {
             $this->command?->warn('Skipping demo data seeding in production environment.');
 
             return;

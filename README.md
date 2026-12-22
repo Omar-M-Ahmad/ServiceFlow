@@ -203,6 +203,57 @@ Never use seeded credentials in production environments.
 
 ---
 
+## Hosted Demo on Render
+
+ServiceFlow can be deployed as a public portfolio demo using the included Dockerfile.
+
+- Runtime: Docker (PHP 8.3 / Apache), with Vite assets built during the image build.
+- Demo database: SQLite, recreated and seeded whenever the container starts.
+- Demo accounts: the seeded local sample accounts are enabled only when `DEMO_SEED=true` is explicitly configured.
+- Email: log-only; no outbound mail provider is configured.
+- Uploaded files and database changes are temporary on Render Free because its filesystem is ephemeral. The app is for evaluation only, not real customer records.
+
+### Render settings
+
+- Service type: Web Service
+- Runtime: Docker
+- Dockerfile: `./Dockerfile`
+- Region: Frankfurt
+- Plan: Free
+- Health check: `/up`
+
+Required environment variables:
+
+```env
+APP_NAME=ServiceFlow Demo
+APP_ENV=production
+APP_DEBUG=false
+DB_CONNECTION=sqlite
+DB_DATABASE=/var/www/html/database/database.sqlite
+SESSION_DRIVER=file
+CACHE_STORE=file
+QUEUE_CONNECTION=sync
+MAIL_MAILER=log
+FILESYSTEM_DISK=local
+DEMO_SEED=true
+```
+
+Render supplies `PORT`. The container generates a temporary APP_KEY at startup when one is not supplied. The SQLite database and all uploaded files are disposable and are reset when the free instance restarts or is redeployed.
+
+### Public demo credentials
+
+All sample accounts use the password `password`:
+
+| Role | Email |
+| --- | --- |
+| Admin | `admin@serviceflow.test` |
+| Staff | `maya@serviceflow.test` |
+| Customer | `alex@northstar.test` |
+
+These credentials are public by design and must never be reused outside this demo.
+
+---
+
 ## Testing & Code Quality
 
 Run the Pest test suite:
