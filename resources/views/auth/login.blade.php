@@ -14,6 +14,37 @@
         </div>
     @endif
 
+    <div class="mb-6 rounded-xl border border-indigo-200 bg-indigo-50/80 p-4 dark:border-indigo-500/30 dark:bg-indigo-500/10">
+        <div class="flex items-start justify-between gap-3">
+            <div>
+                <h2 class="text-sm font-semibold text-indigo-950 dark:text-indigo-200">Explore the live demo</h2>
+                <p class="mt-1 text-xs leading-5 text-indigo-900/75 dark:text-indigo-200/75">Use one of these public test accounts to explore ServiceFlow with a different role. All demo accounts share the password below.</p>
+            </div>
+            <span class="shrink-0 rounded-full bg-indigo-100 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-indigo-700 dark:bg-indigo-400/15 dark:text-indigo-200">Demo access</span>
+        </div>
+
+        <div class="mt-3 grid gap-2 text-xs sm:grid-cols-3">
+            <div class="rounded-lg border border-indigo-100 bg-white/80 p-3 dark:border-indigo-400/20 dark:bg-slate-900/40">
+                <p class="font-semibold text-slate-900 dark:text-white">Admin</p>
+                <p class="mt-1 break-all text-slate-600 dark:text-slate-300">admin@serviceflow.test</p>
+            </div>
+            <div class="rounded-lg border border-indigo-100 bg-white/80 p-3 dark:border-indigo-400/20 dark:bg-slate-900/40">
+                <p class="font-semibold text-slate-900 dark:text-white">Staff</p>
+                <p class="mt-1 break-all text-slate-600 dark:text-slate-300">maya@serviceflow.test</p>
+            </div>
+            <div class="rounded-lg border border-indigo-100 bg-white/80 p-3 dark:border-indigo-400/20 dark:bg-slate-900/40">
+                <p class="font-semibold text-slate-900 dark:text-white">Customer</p>
+                <p class="mt-1 break-all text-slate-600 dark:text-slate-300">alex@northstar.test</p>
+            </div>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-medium text-indigo-950 dark:text-indigo-200">Shared password:</span>
+            <code class="rounded-md border border-indigo-200 bg-white px-2.5 py-1 font-semibold text-slate-800 dark:border-indigo-400/30 dark:bg-slate-900 dark:text-white">password</code>
+        </div>
+        <p class="mt-2 text-[11px] leading-4 text-indigo-900/70 dark:text-indigo-200/70">Demo data is shared and may reset. Please do not enter real personal or confidential information.</p>
+    </div>
+
     <form method="POST" action="{{ route('login') }}" class="space-y-4">
         @csrf
 
