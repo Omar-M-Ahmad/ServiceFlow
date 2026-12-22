@@ -205,9 +205,9 @@ Never use seeded credentials in production environments.
 
 ## Hosted Demo on Render
 
-ServiceFlow can be deployed as a public portfolio demo using the included Dockerfile.
+ServiceFlow is running as a public portfolio demo on Render Free: **[Open the live demo](https://serviceflow-demo.onrender.com/)**. The included Dockerfile reproduces the deployment.
 
-- Runtime: Docker (PHP 8.3 / Apache), with Vite assets built during the image build.
+- Runtime: Docker (PHP 8.5 / Apache), with Vite assets built during the image build.
 - Demo database: SQLite, recreated and seeded whenever the container starts.
 - Demo accounts: the seeded local sample accounts are enabled only when `DEMO_SEED=true` is explicitly configured.
 - Email: log-only; no outbound mail provider is configured.
