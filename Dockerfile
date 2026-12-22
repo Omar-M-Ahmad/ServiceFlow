@@ -29,7 +29,8 @@ COPY --from=php-deps /app/vendor ./vendor
 COPY . .
 # Copy compiled assets last so source files can never overwrite the production build.
 COPY --from=frontend /app/public/build ./public/build
-RUN test -s public/build/manifest.json
+RUN php -r '$m=json_decode(file_get_contents("public/build/manifest.json"), true); $f=$m["resources/css/app.css"]["file"] ?? null; if (!$f || !is_file("public/build/".$f)) { fwrite(STDERR, "Compiled CSS missing from Vite manifest\\n"); exit(1); }' \\
+    && rm -f public/hot
 COPY docker/apache-vhost.conf /etc/apache2/sites-available/000-default.conf
 COPY docker/entrypoint.sh /usr/local/bin/serviceflow-entrypoint
 RUN chmod +x /usr/local/bin/serviceflow-entrypoint \
