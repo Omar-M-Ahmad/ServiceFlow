@@ -1,6 +1,7 @@
 @extends('layouts.marketing')
 
-@section('title', 'ServiceFlow — Manage every customer request. Deliver every service.')
+@section('title', 'ServiceFlow — Service Request Management & Customer Portal')
+@section('description', 'Bring customer requests, team assignments, conversations, and service delivery into one organized workspace with ServiceFlow.')
 
 @section('content')
     <section class="relative overflow-hidden border-b border-slate-200/70 bg-gradient-to-b from-slate-50 to-white pb-20 pt-16 sm:pt-24 dark:border-slate-800/80 dark:from-slate-900/60 dark:to-slate-950">
@@ -16,18 +17,20 @@
                     Replace scattered chats, lost emails, and messy spreadsheets with one centralized workspace where customers submit requests, track progress, and collaborate with your team.
                 </p>
                 <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                    @auth
+                    <?php if (auth()->check()): ?>
                         <a href="{{ route('dashboard') }}" class="inline-flex h-11 w-full items-center justify-center rounded-lg bg-indigo-600 px-6 text-sm font-medium text-white transition hover:bg-indigo-700 sm:w-auto">
                             Go to your workspace
                         </a>
-                    @else
-                        <a href="{{ route('register') }}" class="inline-flex h-11 w-full items-center justify-center rounded-lg bg-indigo-600 px-6 text-sm font-medium text-white transition hover:bg-indigo-700 sm:w-auto">
-                            Create customer account
-                        </a>
+                    <?php else: ?>
+                        <?php if ($settings->allow_customer_registration): ?>
+                            <a href="{{ route('register') }}" class="inline-flex h-11 w-full items-center justify-center rounded-lg bg-indigo-600 px-6 text-sm font-medium text-white transition hover:bg-indigo-700 sm:w-auto">
+                                Create customer account
+                            </a>
+                        <?php endif; ?>
                         <a href="{{ route('login') }}" class="inline-flex h-11 w-full items-center justify-center rounded-lg border border-slate-200 bg-white px-6 text-sm font-medium text-slate-700 transition hover:bg-slate-50 sm:w-auto dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
                             Sign in to workspace
                         </a>
-                    @endauth
+                    <?php endif; ?>
                 </div>
             </div>
 
@@ -39,8 +42,9 @@
                         <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600"></span>
                     </div>
                     <span class="text-xs font-medium text-slate-500 dark:text-slate-400">ServiceFlow Workspace &middot; Request Queue</span>
-                    <span class="text-xs text-slate-400">Live workflow</span>
+                    <span class="text-xs text-slate-400">Workspace preview</span>
                 </div>
+                <p class="px-5 pt-4 text-[11px] text-slate-400 sm:px-6">Illustrative sample data — not live customer metrics.</p>
                 <div class="grid gap-4 p-5 sm:grid-cols-3 sm:p-6">
                     <div class="rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 dark:border-slate-800 dark:bg-slate-800/30">
                         <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Open Requests</p>
@@ -168,7 +172,7 @@
         </div>
     </section>
 
-    @if ($categories->isNotEmpty())
+    <?php if ($categories->isNotEmpty()): ?>
         <section class="py-16">
             <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
@@ -176,7 +180,11 @@
                         <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Service Catalog</p>
                         <h2 class="mt-1 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">Supported service categories</h2>
                     </div>
-                    <a href="{{ route('register') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">Submit a request &rarr;</a>
+                    <?php if ($settings->allow_customer_registration): ?>
+                        <a href="{{ route('register') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">Submit a request &rarr;</a>
+                    <?php else: ?>
+                        <a href="{{ route('login') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">Sign in to submit a request &rarr;</a>
+                    <?php endif; ?>
                 </div>
                 <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($categories as $category)
@@ -185,15 +193,15 @@
                                 <span class="h-2.5 w-2.5 rounded-full {{ $category->dotClasses() }}"></span>
                                 <h3 class="text-sm font-semibold text-slate-900 dark:text-white">{{ $category->name }}</h3>
                             </div>
-                            @if ($category->description)
+                            <?php if ($category->description): ?>
                                 <p class="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{{ $category->description }}</p>
-                            @endif
+                            <?php endif; ?>
                         </div>
                     @endforeach
                 </div>
             </div>
         </section>
-    @endif
+    <?php endif; ?>
 
     <section class="py-20">
         <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
@@ -203,9 +211,11 @@
                     Launch a clean customer portal and team workflow built for agencies, IT support teams, consultants, and service providers.
                 </p>
                 <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                    <a href="{{ route('register') }}" class="inline-flex h-10 w-full items-center justify-center rounded-lg bg-indigo-500 px-5 text-sm font-medium text-white transition hover:bg-indigo-400 sm:w-auto">
-                        Get started free
-                    </a>
+                    <?php if ($settings->allow_customer_registration): ?>
+                        <a href="{{ route('register') }}" class="inline-flex h-10 w-full items-center justify-center rounded-lg bg-indigo-500 px-5 text-sm font-medium text-white transition hover:bg-indigo-400 sm:w-auto">
+                            Get started free
+                        </a>
+                    <?php endif; ?>
                     <a href="{{ route('login') }}" class="inline-flex h-10 w-full items-center justify-center rounded-lg border border-slate-700 px-5 text-sm font-medium text-slate-200 transition hover:bg-slate-800 sm:w-auto">
                         Sign in
                     </a>

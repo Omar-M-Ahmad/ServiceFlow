@@ -1,2 +1,7 @@
 User-agent: *
-Disallow:
+Allow: /
+
+# Private application pages return noindex metadata; keep them crawlable so
+# search engines can discover those directives instead of hiding them here.
+
+Sitemap: https://serviceflow-demo.onrender.com/sitemap.xml

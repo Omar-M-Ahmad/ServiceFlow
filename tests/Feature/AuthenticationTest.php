@@ -99,3 +99,13 @@ test('user can update their profile details', function (): void {
     expect($user->fresh()->name)->toBe('Updated Name');
     expect($user->fresh()->company)->toBe('New Company LLC');
 });
+
+test('landing page hides registration calls to action when sign-up is disabled', function (): void {
+    OrganizationSetting::current()->update(['allow_customer_registration' => false]);
+
+    $this->get(route('landing'))
+        ->assertOk()
+        ->assertDontSee('Create customer account')
+        ->assertDontSee('Get started free')
+        ->assertSee('Sign in to workspace');
+});
