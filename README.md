@@ -2,7 +2,7 @@
 
 **Manage every customer request. Deliver every service.**
 
-ServiceFlow is a production-minded **Service Request Management & Customer Portal** built with Laravel 13, Blade, Tailwind CSS v4, SQLite, and Pest. It gives service businesses a centralized workspace to receive, assign, track, and resolve customer requests while giving customers a dedicated self-service portal.
+ServiceFlow is a **portfolio demonstration project** showcasing a Service Request Management & Customer Portal built with Laravel 13, Blade, Tailwind CSS v4, SQLite, and Pest. It demonstrates how service businesses can receive, assign, track, and resolve customer requests through a centralized workspace with a dedicated customer portal. The hosted instance uses disposable demo data and is intended for evaluation only — not real customer operations.
 
 ---
 
@@ -332,6 +332,10 @@ Keep each commit focused on one logical change. Use a body when context or a bre
 4. Run `vendor/bin/pint --dirty --format agent` and `php artisan test --compact` before opening a pull request.
 
 ---
+
+This project is designed and built by [Omar Ahmad](https://oma-portfolio-chi.vercel.app/) — Full Stack Developer.
+
+[![OMA](https://raw.githubusercontent.com/Omar-M-Ahmad/ServiceFlow/main/public/oma-mark.svg)](https://oma-portfolio-chi.vercel.app/)
 
 ## License
 
