@@ -69,7 +69,10 @@
             <x-logo />
             <div class="text-center text-xs text-slate-500 dark:text-slate-400">
                 <p>&copy; {{ now()->year }} ServiceFlow. Built for modern service teams.</p>
-                <p class="mt-1.5">Designed &amp; Built by <a href="https://oma-portfolio-chi.vercel.app/" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-600 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400">Omar Ahmad</a></p>
+                <a href="https://oma-portfolio-chi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Designed and built by Omar Ahmad — visit OMA portfolio" class="mt-2 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 transition hover:border-orange-300 hover:bg-orange-50 dark:border-slate-700 dark:bg-slate-900/70 dark:hover:border-orange-500/50 dark:hover:bg-orange-500/10">
+                    <img src="{{ asset('oma-mark.svg') }}" alt="OMA" width="20" height="20" class="h-5 w-5 rounded-md" loading="lazy">
+                    <span class="text-xs font-medium text-slate-600 transition hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">Designed &amp; Built by Omar Ahmad</span>
+                </a>
             </div>
             <div class="flex items-center gap-5 text-xs font-medium text-slate-600 dark:text-slate-400">
                 <a href="{{ route('login') }}" class="hover:text-slate-900 dark:hover:text-white">Customer Portal</a>
