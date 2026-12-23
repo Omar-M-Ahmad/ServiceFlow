@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "chore/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Laravel tests and frontend build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: mbstring, sqlite3, pdo_sqlite, xml, curl, zip, bcmath, intl
+          coverage: none
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install PHP dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Prepare application environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          mkdir -p database
+          touch database/database.sqlite
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build frontend assets
+        run: npm run build
+
+      - name: Lint compiled Blade templates
+        run: |
+          php artisan view:cache
+          failed=0
+          for view in storage/framework/views/*.php; do
+            if ! php -l "$view" > /tmp/view-lint.txt 2>&1; then
+              cat /tmp/view-lint.txt
+              echo "Compiled template: $view"
+              nl -ba "$view" | head -n 115
+              nl -ba "$view" | tail -n 30
+              failed=1
+            fi
+          done
+          exit "$failed"
+
+      - name: Check PHP formatting
+        run: vendor/bin/pint --test
+
+      - name: Run feature and unit tests
+        run: php artisan test --compact
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: database/database.sqlite

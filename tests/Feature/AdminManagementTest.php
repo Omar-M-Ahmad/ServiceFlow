@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\RequestStatus;
+use App\Enums\UserRole;
 use App\Models\OrganizationSetting;
 use App\Models\ServiceCategory;
 use App\Models\ServiceRequest;
@@ -87,4 +88,39 @@ test('admin can update organization settings', function (): void {
     expect($settings->business_name)->toBe('Acme Services');
     expect($settings->request_prefix)->toBe('ACM');
     expect($settings->default_due_days)->toBe(7);
+});
+
+test('staff creation cannot assign the administrator role from request input', function (): void {
+    $admin = User::factory()->admin()->create();
+
+    $this->actingAs($admin)->post(route('admin.staff.store'), [
+        'name' => 'Forged Admin',
+        'email' => 'forged-admin@example.com',
+        'role' => UserRole::Admin->value,
+        'phone' => '555-0101',
+        'job_title' => 'Support Engineer',
+        'is_active' => true,
+        'password' => 'StrongPass123!',
+        'password_confirmation' => 'StrongPass123!',
+    ])->assertRedirect(route('admin.staff.index'));
+
+    expect(User::query()->where('email', 'forged-admin@example.com')->firstOrFail()->role)
+        ->toBe(UserRole::Staff);
+});
+
+test('customer updates cannot promote a customer to administrator', function (): void {
+    $admin = User::factory()->admin()->create();
+    $customer = User::factory()->customer()->create();
+
+    $this->actingAs($admin)->put(route('admin.customers.update', $customer), [
+        'name' => $customer->name,
+        'email' => $customer->email,
+        'role' => UserRole::Admin->value,
+        'phone' => $customer->phone,
+        'company' => $customer->company,
+        'job_title' => $customer->job_title,
+        'is_active' => true,
+    ])->assertRedirect(route('admin.customers.show', $customer));
+
+    expect($customer->fresh()->role)->toBe(UserRole::Customer);
 });

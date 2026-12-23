@@ -78,13 +78,17 @@ All permissions are enforced server-side with Laravel Policies, Form Requests, a
 
 ## Screenshots
 
-> Add application screenshots to `docs/screenshots/` and replace the placeholders below before publishing.
+Capture screenshots from a running local instance and save the original browser captures in `docs/screenshots/`. Do not use generated mockups or fabricated UI imagery as product screenshots.
 
-- **Public Landing Page**: `<!-- ![Landing Page](docs/screenshots/landing.png) -->`
-- **Admin Operations Dashboard**: `<!-- ![Admin Dashboard](docs/screenshots/admin-dashboard.png) -->`
-- **Service Request Detail & Conversation Thread**: `<!-- ![Request Detail](docs/screenshots/request-detail.png) -->`
-- **Customer Portal**: `<!-- ![Customer Portal](docs/screenshots/customer-portal.png) -->`
-- **Analytics & Reports**: `<!-- ![Analytics](docs/screenshots/analytics.png) -->`
+Recommended captures:
+
+- `landing.png` — public landing page
+- `admin-dashboard.png` — admin operations dashboard
+- `request-detail.png` — request detail and conversation thread
+- `customer-portal.png` — customer dashboard
+- `analytics.png` — analytics and reports
+
+Embed each image here after capturing it from the actual application. Screenshots are intentionally not represented as completed until real captures are committed.
 
 ---
 
@@ -179,7 +183,7 @@ Reset and re-seed local demo data anytime:
 php artisan migrate:fresh --seed
 ```
 
-> Demo seeding is automatically skipped when `APP_ENV=production`.
+Demo seeding is automatically skipped when `APP_ENV=production` unless `DEMO_SEED=true` is explicitly enabled. When demo seeding is enabled in production, protected administrative writes, profile/password changes, and request deletion are blocked by server-side middleware. Keep demo records fictional and use a disposable database and filesystem.
 
 ---
 
@@ -208,7 +212,7 @@ Never use seeded credentials in production environments.
 ServiceFlow is running as a public portfolio demo on Render Free: **[Open the live demo](https://serviceflow-demo.onrender.com/)**. The included Dockerfile reproduces the deployment.
 
 - Runtime: Docker (PHP 8.5 / Apache), with Vite assets built during the image build.
-- Demo database: SQLite, recreated and seeded whenever the container starts.
+- Demo database: SQLite, migrated and seeded on container startup. Render Free uses ephemeral storage, so its database and uploaded files reset when the instance restarts or is redeployed; persistent storage deployments retain existing records.
 - Demo accounts: the seeded local sample accounts are enabled only when `DEMO_SEED=true` is explicitly configured.
 - Email: log-only; no outbound mail provider is configured.
 - Uploaded files and database changes are temporary on Render Free because its filesystem is ephemeral. The app is for evaluation only, not real customer records.
@@ -228,6 +232,7 @@ Required environment variables:
 APP_NAME=ServiceFlow Demo
 APP_ENV=production
 APP_DEBUG=false
+APP_URL=https://serviceflow-demo.onrender.com
 DB_CONNECTION=sqlite
 DB_DATABASE=/var/www/html/database/database.sqlite
 SESSION_DRIVER=file
@@ -236,6 +241,7 @@ QUEUE_CONNECTION=sync
 MAIL_MAILER=log
 FILESYSTEM_DISK=local
 DEMO_SEED=true
+DEMO_READ_ONLY=true
 ```
 
 Render supplies `PORT`. The container generates a temporary APP_KEY at startup when one is not supplied. The SQLite database and all uploaded files are disposable and are reset when the free instance restarts or is redeployed.
@@ -250,7 +256,7 @@ All sample accounts use the password `password`:
 | Staff | `maya@serviceflow.test` |
 | Customer | `alex@northstar.test` |
 
-These credentials are public by design and must never be reused outside this demo.
+These credentials are public by design and must never be reused outside this disposable demo. Administrative management changes, account profile/password changes, and request deletion are blocked in production demo mode. The demo is still shared sample data: normal request workflow actions may change what the next visitor sees. Never enter real customer information or upload sensitive files.
 
 ---
 
@@ -297,6 +303,27 @@ npm run build
 
 ---
 
+## Commit Message Convention
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) for new commits:
+
+```text
+<type>(<scope>): <short imperative summary>
+```
+
+Common types: `feat`, `fix`, `security`, `refactor`, `test`, `docs`, `chore`, and `perf`.
+
+Examples:
+
+- `feat(requests): add request assignment filters`
+- `fix(authz): prevent customer role escalation`
+- `security(demo): protect shared demo administration`
+- `test(requests): cover unauthorized attachment access`
+- `docs(readme): document Render deployment`
+
+Keep each commit focused on one logical change. Use a body when context or a breaking change needs explanation. Do not rewrite published history solely to cosmetically rename old commits.
+
+---
 ## Contributing
 
 1. Fork the repository and create a feature branch.
