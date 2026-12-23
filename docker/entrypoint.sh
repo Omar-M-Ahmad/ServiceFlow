@@ -17,6 +17,6 @@ if [ -z "${APP_KEY:-}" ]; then
     export APP_KEY="$(php artisan key:generate --show)"
 fi
 
-su -s /bin/sh -c 'php artisan package:discover --ansi && php artisan config:clear && php artisan migrate:fresh --force --seed && php artisan config:cache' www-data
+su -s /bin/sh -c 'php artisan package:discover --ansi && php artisan config:clear && php artisan migrate --force --seed && php artisan config:cache' www-data
 
 exec apache2-foreground

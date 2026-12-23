@@ -52,16 +52,11 @@ class StaffController extends Controller
     public function store(StoreUserRequest $request): RedirectResponse
     {
         $data = $request->validated();
-        $role = UserRole::from((string) $data['role']);
-
-        if ($role === UserRole::Customer) {
-            $role = UserRole::Staff;
-        }
 
         $member = User::query()->create([
             'name' => $data['name'],
             'email' => $data['email'],
-            'role' => $role,
+            'role' => UserRole::Staff,
             'phone' => $data['phone'] ?? null,
             'job_title' => $data['job_title'] ?? null,
             'is_active' => $request->boolean('is_active', true),
@@ -86,21 +81,14 @@ class StaffController extends Controller
         abort_unless($user->isAgent(), 404);
 
         $data = $request->validated();
-        $role = UserRole::from((string) $data['role']);
-        $isActive = $request->boolean('is_active');
-
-        if ($user->id === $request->user()->id) {
-            $role = UserRole::Admin;
-            $isActive = true;
-        }
 
         $attributes = [
             'name' => $data['name'],
             'email' => $data['email'],
-            'role' => $role,
+            'role' => UserRole::Staff,
             'phone' => $data['phone'] ?? null,
             'job_title' => $data['job_title'] ?? null,
-            'is_active' => $isActive,
+            'is_active' => $request->boolean('is_active'),
         ];
 
         if (! empty($data['password'])) {

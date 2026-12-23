@@ -19,6 +19,7 @@ use App\Http\Controllers\ServiceRequestController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingController::class)->name('landing');
+Route::get('/sitemap.xml', fn () => response()->view('sitemap')->header('Content-Type', 'application/xml; charset=UTF-8'))->name('sitemap');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('login', [AuthenticatedSessionController::class, 'create'])->name('login');
@@ -39,8 +40,11 @@ Route::middleware(['auth', 'active'])->group(function (): void {
 
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
-    Route::resource('requests', ServiceRequestController::class)
+    Route::resource('requests', ServiceRequestController::class)->except(['destroy'])
         ->parameters(['requests' => 'serviceRequest']);
+    Route::delete('requests/{serviceRequest}', [ServiceRequestController::class, 'destroy'])
+        ->middleware('demo.readonly')
+        ->name('requests.destroy');
 
     Route::patch('requests/{serviceRequest}/status', [ServiceRequestController::class, 'updateStatus'])
         ->name('requests.status');
@@ -60,10 +64,10 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::post('notifications/{notification}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
 
     Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::put('profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+    Route::patch('profile', [ProfileController::class, 'update'])->middleware('demo.readonly')->name('profile.update');
+    Route::put('profile/password', [ProfileController::class, 'updatePassword'])->middleware('demo.readonly')->name('profile.password');
 
-    Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function (): void {
+    Route::prefix('admin')->name('admin.')->middleware(['role:admin', 'demo.readonly'])->group(function (): void {
         Route::get('analytics', AnalyticsController::class)->name('analytics');
 
         Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');

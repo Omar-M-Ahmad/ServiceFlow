@@ -3,6 +3,7 @@
 use App\Models\ServiceCategory;
 use App\Models\ServiceRequest;
 use App\Models\User;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -101,5 +102,29 @@ test('staff and customer cannot assign or delete requests', function (): void {
 
     $this->actingAs($customer)
         ->delete(route('requests.destroy', $serviceRequest))
+        ->assertForbidden();
+});
+
+test('public demo blocks protected administrative and account writes in production', function (): void {
+    $admin = User::factory()->admin()->create();
+
+    config(['app.demo_seed' => true]);
+    $this->app->detectEnvironment(fn () => 'production');
+    $this->withoutMiddleware(PreventRequestForgery::class);
+
+    $this->actingAs($admin)
+        ->put(route('admin.settings.update'), [
+            'business_name' => 'Changed by visitor',
+            'business_email' => 'visitor@example.com',
+            'request_prefix' => 'VIS',
+            'default_due_days' => 3,
+        ])
+        ->assertForbidden();
+
+    $this->actingAs($admin)
+        ->patch(route('profile.update'), [
+            'name' => 'Hijacked Admin',
+            'email' => 'hijacked@example.com',
+        ])
         ->assertForbidden();
 });

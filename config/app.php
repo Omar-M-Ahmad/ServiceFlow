@@ -54,6 +54,10 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    'demo_seed' => (bool) env('DEMO_SEED', false),
+
+    'demo_read_only' => (bool) env('DEMO_READ_ONLY', false),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

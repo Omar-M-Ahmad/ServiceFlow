@@ -114,7 +114,7 @@ class CustomerController extends Controller
         $attributes = [
             'name' => $data['name'],
             'email' => $data['email'],
-            'role' => UserRole::from((string) $data['role']),
+            'role' => UserRole::Customer,
             'phone' => $data['phone'] ?? null,
             'company' => $data['company'] ?? null,
             'job_title' => $data['job_title'] ?? null,
