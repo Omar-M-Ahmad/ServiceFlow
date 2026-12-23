@@ -36,7 +36,23 @@
             }
         })();
     </script>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @php
+        // Resolve the compiled production assets directly from Vite's manifest.
+        // Keep this consistent with the authenticated and guest layouts.
+        $viteManifestPath = public_path('build/manifest.json');
+        $viteManifest = is_file($viteManifestPath)
+            ? json_decode(file_get_contents($viteManifestPath), true)
+            : [];
+
+        $appCss = $viteManifest['resources/css/app.css']['file'] ?? null;
+        $appJs = $viteManifest['resources/js/app.js']['file'] ?? null;
+    @endphp
+    @if ($appCss)
+        <link rel="stylesheet" href="{{ asset('build/' . $appCss) }}">
+    @endif
+    @if ($appJs)
+        <script type="module" src="{{ asset('build/' . $appJs) }}"></script>
+    @endif
 </head>
 <body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
     <header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90">
