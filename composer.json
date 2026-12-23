@@ -2,10 +2,13 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "omar/serviceflow",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "Service request management platform and customer portal for service teams.",
     "keywords": [
         "laravel",
-        "framework"
+        "service-management",
+        "customer-portal",
+        "helpdesk",
+        "request-management"
     ],
     "license": "MIT",
     "require": {
