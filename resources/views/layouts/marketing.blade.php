@@ -36,7 +36,25 @@
             }
         })();
     </script>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @if (file_exists(public_path('hot')))
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @else
+        @php
+            $viteManifestPath = public_path('build/manifest.json');
+            $viteManifest = is_file($viteManifestPath)
+                ? json_decode(file_get_contents($viteManifestPath), true)
+                : [];
+
+            $appCss = $viteManifest['resources/css/app.css']['file'] ?? null;
+            $appJs = $viteManifest['resources/js/app.js']['file'] ?? null;
+        @endphp
+        @if ($appCss)
+            <link rel="stylesheet" href="{{ '/build/' . $appCss }}">
+        @endif
+        @if ($appJs)
+            <script type="module" src="{{ '/build/' . $appJs }}"></script>
+        @endif
+    @endif
 </head>
 <body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
     <header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90">
